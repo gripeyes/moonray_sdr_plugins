@@ -19,8 +19,8 @@ TF_REGISTRY_FUNCTION(TfScriptModuleLoader) {
 #endif
         TfToken("sdr")
     };
-    TfScriptModuleLoader::GetInstance().
-        RegisterLibrary(TfToken("moonrayShaderParser"), TfToken("pxr.MoonrayShaderParser"), reqs);
+    TfScriptModuleLoader::GetInstance().RegisterLibrary(
+        TfToken("moonrayShaderParser"), TfToken(), reqs);
 }
 
 PXR_NAMESPACE_CLOSE_SCOPE

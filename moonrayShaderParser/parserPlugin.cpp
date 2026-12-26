@@ -97,7 +97,7 @@ VtValue convertVector(const JsValue& val,
 VtValue convertDefault(const JsValue& val,
                        const std::string& attrType)
 {
-    if (attrType == "Bool") return VtValue(val.GetBool() ? 0 : 1);
+    if (attrType == "Bool") return VtValue(val.GetBool() ? 1 : 0);
     if (attrType == "Int") return VtValue(val.GetInt());
     if (attrType == "Long") return VtValue(val.GetInt64());
     if (attrType == "Float") return VtValue((float)val.GetReal());
@@ -212,13 +212,14 @@ getNodeMetadata(const MoonrayUsdShaderApi::TokenMap& baseMetadata,
 
 SdrShaderProperty* makeOutputProperty(const std::string& nodeType)
 {
-    if (nodeType == "Material" || nodeType == "Volume") {
+    if (nodeType == "Material" || nodeType == "Volume" ||
+        nodeType == "DwaBaseLayerable" || nodeType == "DwaBaseHairLayerable") {
         return new SdrShaderProperty(TfToken("out"), SdrPropertyTypes->Terminal, VtValue(TfToken()),
                                      true, 0, MoonrayUsdShaderApi::TokenMap(),
                                      MoonrayUsdShaderApi::TokenMap(),
                                      MoonrayUsdShaderApi::OptionVec());
     }
-    if (nodeType == "Map" || nodeType == "Displacement") {
+    if (nodeType == "Map" || nodeType == "Displacement" || nodeType == "NormalMap") {
         return new SdrShaderProperty(TfToken("out"), SdrPropertyTypes->Float, VtValue(GfVec3f(0,0,0)),
                                      true, 3, MoonrayUsdShaderApi::TokenMap(),
                                      MoonrayUsdShaderApi::TokenMap(),

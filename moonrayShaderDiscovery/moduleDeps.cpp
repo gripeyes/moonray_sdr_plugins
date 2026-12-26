@@ -14,7 +14,7 @@ TF_REGISTRY_FUNCTION(TfScriptModuleLoader) {
     // List of direct dependencies for this library.
     const std::vector<TfToken> reqs = {
         TfToken("ar"),
-#if PXR_VERSION < 2605
+#if PXR_VERSION < 2603
         TfToken("ndr"),
 #endif
         TfToken("sdr")
